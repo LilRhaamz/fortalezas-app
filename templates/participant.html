@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% block title %}Tu grupo · Fortalezas{% endblock %}
+{% block content %}
+<header class="topbar">
+    <div class="topbar-inner">
+        <div class="brand">💪 Fortalezas</div>
+        <div class="user-pill">
+            <span id="user-name">{{ name }}</span>
+            <a href="{{ url_for('logout') }}" class="logout" title="Salir">↪</a>
+        </div>
+    </div>
+</header>
+
+<main class="participant-wrap">
+    <!-- Fase lobby -->
+    <section class="phase-card" data-phase="lobby">
+        <div class="phase-header">
+            <span class="phase-tag">Fase 1</span>
+            <h2>Esperando al facilitador…</h2>
+        </div>
+        <div class="lobby-anim">
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        </div>
+        <p class="phase-text">Ya estás dentro. Cuando el facilitador inicie, se formarán los grupos automáticamente.</p>
+        <div class="counter-row">
+            <div class="counter-box">
+                <div class="counter-num" id="lobby-count">0</div>
+                <div class="counter-label">participantes conectados</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fase selección fortalezas -->
+    <section class="phase-card hidden" data-phase="strength_selection">
+        <div class="phase-header">
+            <span class="phase-tag">Fase 2</span>
+            <h2>Elijan sus <span class="accent">fortalezas</span></h2>
+        </div>
+        <p class="phase-text">Estás en el <strong id="ss-group-label">Grupo</strong>. Voten <strong><span id="ss-target">4</span> fortalezas</strong>. Las más votadas del grupo serán las oficiales.</p>
+        <div class="group-members" id="ss-members"></div>
+        <div class="strengths-grid" id="strengths-grid">
+            {% for s in strengths %}
+            <button class="strength-chip" data-strength="{{ s.id }}">
+                <span class="chip-emoji">{{ s.emoji }}</span>
+                <span class="chip-name">{{ s.name }}</span>
+                <span class="chip-votes" data-count="0">0</span>
+            </button>
+            {% endfor %}
+        </div>
+        <div class="hint" id="ss-hint">Selecciona hasta <span id="ss-limit">4</span> fortalezas.</div>
+    </section>
+
+    <!-- Fase escenarios -->
+    <section class="phase-card hidden" data-phase="scenarios">
+        <div class="phase-header">
+            <span class="phase-tag" id="sc-tag">Escenario 1 / 5</span>
+            <h2 id="sc-group-label">Grupo</h2>
+        </div>
+        <div class="scenario-box" id="sc-text">—</div>
+        <p class="phase-text">Vota qué fortaleza del grupo aplicarías en este escenario.</p>
+        <div class="strengths-grid compact" id="scenario-grid"></div>
+        <div class="score-row">
+            <div class="score-rule"><span>🏆</span> 3 pts si la fortaleza aún no se usó · 1 pt si ya se usó</div>
+        </div>
+    </section>
+
+    <!-- Fase resultados -->
+    <section class="phase-card hidden" data-phase="results">
+        <div class="phase-header">
+            <span class="phase-tag">Resultados</span>
+            <h2>¡Terminamos! 🎉</h2>
+        </div>
+        <div id="results-podium" class="podium"></div>
+        <p class="phase-text" id="results-msg">Gracias por participar.</p>
+    </section>
+</main>
+
+<script>
+    window.PARTICIPANT = {
+        name: {{ name|tojson }},
+        token: {{ token|tojson }},
+        strengths: {{ strengths|tojson }}
+    };
+</script>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="{{ url_for('static', filename='js/participant.js') }}"></script>
+{% endblock %}

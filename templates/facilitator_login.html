@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Acceso facilitador{% endblock %}
+{% block content %}
+<main class="home-wrap">
+    <div class="home-card">
+        <div class="badge">🎯 Panel del facilitador</div>
+        <h1>Ingresa con tu <span class="accent">contraseña</span></h1>
+        <p class="lead">Solo el facilitador controla el flujo de la actividad: grupos, modo, escenarios y resultados.</p>
+        <form method="post" class="join-form">
+            <label for="password">Contraseña</label>
+            <input id="password" name="password" type="password" required autofocus>
+            {% if error %}<div class="error-msg">{{ error }}</div>{% endif %}
+            <button type="submit">Entrar</button>
+        </form>
+        <div class="home-footer">
+            <a href="{{ url_for('index') }}" class="link-muted">← Volver al inicio</a>
+        </div>
+    </div>
+</main>
+{% endblock %}

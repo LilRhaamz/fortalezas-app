@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Unirse al taller · Fortalezas{% endblock %}
+{% block content %}
+<main class="home-wrap">
+    <div class="home-card">
+        <div class="badge">💪 Taller de Psicología</div>
+        <h1>Descubre tus <span class="accent">fortalezas</span> en equipo</h1>
+        <p class="lead">Ingresa tu nombre para unirte a la dinámica grupal. El facilitador asignará los grupos automáticamente.</p>
+        <form method="post" action="{{ url_for('join') }}" class="join-form">
+            <label for="name">Tu nombre</label>
+            <input id="name" name="name" type="text" required maxlength="30" placeholder="Ej. María" autocomplete="given-name" autofocus>
+            <button type="submit">Unirme al taller</button>
+        </form>
+        <div class="home-footer">
+            <a href="{{ url_for('facilitator_view') }}" class="link-muted">Soy facilitador →</a>
+        </div>
+    </div>
+</main>
+{% endblock %}

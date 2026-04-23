@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block title %}Panel facilitador{% endblock %}
+{% block content %}
+<header class="topbar facilitator">
+    <div class="topbar-inner">
+        <div class="brand">🎯 Facilitador</div>
+        <div class="topbar-actions">
+            <span class="phase-indicator" id="phase-indicator">Lobby</span>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Salir</a>
+        </div>
+    </div>
+</header>
+
+<main class="facilitator-wrap">
+    <!-- Lobby -->
+    <section class="fac-card" data-phase="lobby">
+        <h1>Lobby de participantes</h1>
+        <p class="muted">Comparte el enlace de la app con los participantes. Cuando estén listos, elige el modo de juego.</p>
+        <div class="big-counter">
+            <div class="big-num" id="fac-participant-count">0</div>
+            <div class="big-label">participantes conectados</div>
+        </div>
+        <div class="participant-list" id="fac-participant-list"></div>
+        <div class="mode-select">
+            <h3>Elige el modo de juego</h3>
+            <div class="mode-grid">
+                <button class="mode-btn" data-mode="corto">
+                    <div class="mode-emoji">⚡</div>
+                    <div class="mode-name">Juego Corto</div>
+                    <div class="mode-desc">5 escenarios · 4 fortalezas por grupo</div>
+                </button>
+                <button class="mode-btn" data-mode="largo">
+                    <div class="mode-emoji">🌳</div>
+                    <div class="mode-name">Juego Largo</div>
+                    <div class="mode-desc">10 escenarios · 6 fortalezas por grupo</div>
+                </button>
+            </div>
+            <button class="danger-btn" id="btn-kick-all">Reiniciar todo (expulsar participantes)</button>
+        </div>
+    </section>
+
+    <!-- Selección de fortalezas -->
+    <section class="fac-card hidden" data-phase="strength_selection">
+        <h1>Selección de fortalezas</h1>
+        <p class="muted">Cada grupo vota sus fortalezas. Observa en tiempo real. Cuando estés listo, bloquea las fortalezas para pasar a los escenarios.</p>
+        <div class="groups-grid" id="fac-strength-groups"></div>
+        <div class="control-row">
+            <button class="primary-btn" id="btn-lock-strengths">Bloquear fortalezas y continuar →</button>
+            <button class="ghost-btn" id="btn-reset-1">Reiniciar partida</button>
+        </div>
+    </section>
+
+    <!-- Escenarios -->
+    <section class="fac-card hidden" data-phase="scenarios">
+        <div class="scenario-header">
+            <span class="phase-tag" id="fac-sc-tag">Escenario 1 / 5</span>
+            <h1 id="fac-sc-text">—</h1>
+        </div>
+        <div class="groups-grid" id="fac-scenario-groups"></div>
+        <div class="control-row">
+            <button class="primary-btn" id="btn-next-scenario">Cerrar votación y avanzar →</button>
+            <button class="ghost-btn" id="btn-reset-2">Reiniciar partida</button>
+        </div>
+    </section>
+
+    <!-- Resultados -->
+    <section class="fac-card hidden" data-phase="results">
+        <h1>Resultados finales 🏆</h1>
+        <div id="fac-podium" class="podium big"></div>
+        <h3>Historial de escenarios</h3>
+        <div id="fac-history" class="history"></div>
+        <div class="control-row">
+            <button class="primary-btn" id="btn-new-game">Nueva partida con mismos participantes</button>
+            <button class="ghost-btn" id="btn-kick-all-2">Terminar y expulsar a todos</button>
+        </div>
+    </section>
+</main>
+
+<script>
+    window.STRENGTHS = {{ strengths|tojson }};
+</script>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="{{ url_for('static', filename='js/facilitator.js') }}"></script>
+{% endblock %}
